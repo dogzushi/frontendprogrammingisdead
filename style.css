@@ -1,5 +1,46 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 20px;
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; color: #222; }
+.hidden { display: none; }
+
+/* Login / register page */
+.auth-page { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+.auth-card { background: #fff; padding: 30px; border-radius: 12px; width: 100%; max-width: 380px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.auth-card h1 { margin: 0; color: #1a4d8f; }
+.note { font-size: 12px; color: #777; }
+#message { color: #c0392b; }
+
+/* Inputs and buttons */
+input { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+button { background: #1a4d8f; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+button:hover { background: #143a6b; }
+form button { width: 100%; margin-top: 8px; }
+
+/* Top bar on inside pages */
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #1a4d8f; color: #fff; padding: 12px 20px; }
+.topbar h1 { margin: 0; font-size: 20px; }
+.topbar button { background: #fff; color: #1a4d8f; margin-left: 10px; }
+.topbar button:hover { background: #e6ecf5; }
+main { padding: 20px; max-width: 1000px; margin: auto; }
+
+/* Loading bar inside buttons */
+button.loading,
+button.loading:hover {
+  background-color: #1a4d8f;
+  background-image: linear-gradient(to right, #4a8fe0 50%, #1a4d8f 50%);
+  background-size: 200% 100%;
+  background-position: right;
+  animation: fill-bar 2s ease-out forwards;
+  cursor: wait;
+}
+button.loading.done,
+button.loading.done:hover {
+  animation: fill-finish 0.3s ease-out forwards;
+}
+@keyframes fill-bar {
+  from { background-position: right; }
+  to   { background-position: 10% 0; }
+}
+@keyframes fill-finish {
+  from { background-position: 10% 0; }
+  to   { background-position: left; }
 }
