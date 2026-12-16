@@ -1,0 +1,49 @@
+/* ---------- Light theme: cream ---------- */
+:root {
+  --page: #faf5ea;
+  --surface: #fffdf7;
+  --ink: #0f1e3c;        /* headlines: deep navy */
+  --body: #24262b;       /* normal text */
+  --muted: #6b6f78;
+  --line: #e4dccb;
+  --accent: #0f1e3c;
+  --accent-ink: #faf5ea; /* text on accent buttons */
+  --accent-fill: #3d5c99;/* loading bar fill */
+  --error: #b42318;
+}
+
+/* ---------- Dark theme: terminal green ---------- */
+html.dark {
+  --page: #0a0f0b;
+  --surface: #111a13;
+  --ink: #d4f8d0;        /* headlines: mint */
+  --body: #bfe6ba;
+  --muted: #7f9f7b;
+  --line: #1f2e22;
+  --accent: #3ae01f;     /* bright green */
+  --accent-ink: #0a0f0b;
+  --accent-fill: #a6f798;
+  --error: #ff7a6b;
+}
+
+body { transition: background-color 0.3s, color 0.3s; }
+
+/* ---------- Loading bar inside buttons ---------- */
+button.loading {
+  background-image: linear-gradient(to right, var(--accent-fill) 50%, var(--accent) 50%);
+  background-size: 200% 100%;
+  background-position: right;
+  animation: fill-bar 2s ease-out forwards;
+  cursor: wait;
+}
+button.loading.done {
+  animation: fill-finish 0.3s ease-out forwards;
+}
+@keyframes fill-bar {
+  from { background-position: right; }
+  to   { background-position: 10% 0; }
+}
+@keyframes fill-finish {
+  from { background-position: 10% 0; }
+  to   { background-position: left; }
+}
