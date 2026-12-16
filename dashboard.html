@@ -4,21 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ITU LMS – Dashboard</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topbar">
-    <h1>ITU LMS</h1>
-    <div>
-      <span id="user-name"></span>
-      <button id="logout-btn">Log out</button>
-    </div>
-  </header>
 
-  <main>
-    <h2>Dashboard</h2>
-    <p>Courses and assignments will appear here in the next step.</p>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epunda+Sans:wght@300..900&family=Epunda+Slab:wght@300..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @theme inline {
+      --color-page: var(--page);
+      --color-surface: var(--surface);
+      --color-ink: var(--ink);
+      --color-body: var(--body);
+      --color-muted: var(--muted);
+      --color-line: var(--line);
+      --color-accent: var(--accent);
+      --color-accent-ink: var(--accent-ink);
+      --color-error: var(--error);
+    }
+    @theme {
+      --font-slab: "Epunda Slab", serif;
+      --font-sans: "Epunda Sans", sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-page text-body font-sans antialiased min-h-screen flex flex-col">
+  <div id="nav"></div>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-6 md:px-12 py-10">
+    <p id="loading" class="text-muted animate-pulse">Loading your dashboard…</p>
+
+    <div id="content" class="hidden">
+      <!-- Greeting + new course button -->
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold text-accent">Information Technology University</p>
+          <h1 id="greeting" class="mt-2 font-slab font-bold text-ink text-4xl md:text-5xl leading-tight"></h1>
+        </div>
+        <a id="new-course-btn" href="courses.html?new=1"
+          class="hidden cursor-pointer rounded-lg bg-accent px-5 py-3 font-semibold text-accent-ink transition duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-lg hover:shadow-accent/30 active:translate-y-0 active:scale-[0.98] active:shadow-none">
+          + New course
+        </a>
+      </div>
+
+      <!-- Stat cards -->
+      <section id="stats" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8"></section>
+
+      <!-- Courses + upcoming -->
+      <section class="grid lg:grid-cols-3 gap-8 mt-10">
+        <div class="lg:col-span-2">
+          <h2 class="font-slab font-bold text-2xl text-ink">Courses</h2>
+          <div id="course-list" class="grid sm:grid-cols-2 gap-4 mt-4"></div>
+        </div>
+        <div>
+          <h2 class="font-slab font-bold text-2xl text-ink">Upcoming</h2>
+          <ul id="upcoming" class="mt-4 space-y-3"></ul>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer class="max-w-6xl w-full mx-auto px-6 md:px-12 py-6 text-xs text-muted">
+    Student-developed project. Not an official ITU system.
+  </footer>
 
   <script type="module" src="dashboard.js"></script>
 </body>
