@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITU LMS – Courses</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epunda+Sans:wght@300..900&family=Epunda+Slab:wght@300..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @theme inline {
+      --color-page: var(--page);
+      --color-surface: var(--surface);
+      --color-ink: var(--ink);
+      --color-body: var(--body);
+      --color-muted: var(--muted);
+      --color-line: var(--line);
+      --color-accent: var(--accent);
+      --color-accent-ink: var(--accent-ink);
+      --color-error: var(--error);
+    }
+    @theme {
+      --font-slab: "Epunda Slab", serif;
+      --font-sans: "Epunda Sans", sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-page text-body font-sans antialiased min-h-screen flex flex-col">
+  <div id="nav"></div>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-6 md:px-12 py-10">
+    <p id="loading" class="text-muted animate-pulse">Loading courses…</p>
+
+    <div id="content" class="hidden">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold text-accent">Catalogue</p>
+          <h1 class="mt-2 font-slab font-bold text-ink text-4xl md:text-5xl">Courses</h1>
+        </div>
+        <button id="new-course-btn"
+          class="hidden cursor-pointer rounded-lg bg-accent px-5 py-3 font-semibold text-accent-ink transition duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-lg hover:shadow-accent/30 active:translate-y-0 active:scale-[0.98] active:shadow-none">
+          + New course
+        </button>
+      </div>
+
+      <input id="search" type="search" placeholder="Search by name, code or instructor…"
+        class="mt-8 w-full md:max-w-md rounded-lg border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent">
+
+      <div id="course-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+    </div>
+  </main>
+
+  <footer class="max-w-6xl w-full mx-auto px-6 md:px-12 py-6 text-xs text-muted">
+    Student-developed project. Not an official ITU system.
+  </footer>
+
+  <!-- Add / edit course pop-up -->
+  <dialog id="course-dialog"
+    class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-line bg-surface p-0 text-body shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+    <form id="course-form" class="p-8">
+      <h2 id="form-title" class="font-slab font-bold text-3xl text-ink">New course</h2>
+
+      <label for="f-name" class="block mt-6 text-sm font-semibold text-ink">Course name</label>
+      <input id="f-name" required maxlength="100" placeholder="Applications of ICT and AI"
+        class="w-full mt-1 rounded-lg border border-line bg-page px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent">
+
+      <label for="f-code" class="block mt-4 text-sm font-semibold text-ink">Course code</label>
+      <input id="f-code" required maxlength="20" placeholder="CS150"
+        class="w-full mt-1 rounded-lg border border-line bg-page px-4 py-3 text-ink uppercase placeholder:text-muted placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-accent">
+
+      <!-- Admins pick an instructor; instructors just see their own name -->
+      <div id="instructor-select-wrap" class="hidden">
+        <label for="f-instructor" class="block mt-4 text-sm font-semibold text-ink">Instructor</label>
+        <select id="f-instructor"
+          class="w-full mt-1 cursor-pointer rounded-lg border border-line bg-page px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent"></select>
+      </div>
+      <p id="instructor-fixed" class="hidden mt-4 text-sm"></p>
+
+      <label for="f-desc" class="block mt-4 text-sm font-semibold text-ink">Description</label>
+      <textarea id="f-desc" rows="4" required maxlength="1000" placeholder="What is this course about?"
+        class="w-full mt-1 rounded-lg border border-line bg-page px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+
+      <p id="form-msg" class="mt-3 min-h-5 text-sm text-error"></p>
+
+      <div class="mt-4 flex justify-end gap-3">
+        <button type="button" id="cancel-btn"
+          class="cursor-pointer rounded-lg border border-line px-5 py-3 font-semibold text-ink transition hover:bg-page">Cancel</button>
+        <button type="submit" id="save-btn"
+          class="cursor-pointer rounded-lg bg-accent px-5 py-3 font-semibold text-accent-ink transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30 active:translate-y-0 active:shadow-none">Create course</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="courses.js"></script>
+</body>
+</html>
